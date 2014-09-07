@@ -1,3 +1,5 @@
+# Logging
+
 Cloudbrowser uses a combination of [debug](https://github.com/visionmedia/debug), console object and file logging.
 
 ## debug log
@@ -35,7 +37,7 @@ You can turn on debug logs for multiple namespaces by using a space or comma sep
 export DEBUG=express:*,cloudbrowser:*
 ```
 
-### In browser
+#### debug log in browser
 
 Socket.io also use debug in client javascript code, turn on debug log by setting localStorage.debug in the browser console and refresh. You only need to set this variable once for every domain.
 
@@ -57,16 +59,17 @@ We use console to print important information
 Write messages between client and server to logs/socketlog_[browser id].log.
 By default, file logging is turned off.
 
-Enable file logging on server side, set disable logging to false in the script to start master node
+Enable file logging on server side, set disable logging flag to false in the script to start master node
 ```sh
 # --disable-logging=false
-coffee --nodejs --debug src/master/single_machine_runner.coffee examples benchmarks/framework/apps/benchmark --disable-logging=false
+coffee src/master/single_machine_runner.coffee examples --disable-logging=false
 ```
 
 To log messages triggered in web browser.
 In the browser console, set localStorage.cblogging variable and refresh.
 
 ```javascript
+//turn on
 localStorage.cblogging='true';
 
 //turn off
