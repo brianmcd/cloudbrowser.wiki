@@ -91,12 +91,12 @@ Use [node-inspector](https://github.com/node-inspector/node-inspector)
 # start node-inspector
 node-inspector
 
-# start in debug mode and block
+# start in debug mode and block,  --debug-brk
 coffee --nodejs --debug-brk src/master/single_machine_runner.coffee examples
 
 node --debug-brk script.js
 
-# start in debug mode
+# start in debug mode, --debug
 coffee --nodejs --debug src/master/single_machine_runner.coffee examples
 
 node --debug script.js
