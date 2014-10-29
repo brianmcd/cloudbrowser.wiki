@@ -7,7 +7,10 @@ Cloudbrowser uses a combination of [debug](https://github.com/visionmedia/debug)
 [debug](https://github.com/visionmedia/debug) is already adopted by some packages Cloudbrowser depends on. To turn on all debug logs, set the DEBUG environment variable like below before start Cloudbrowser.
 
 ```sh
+# turn on all logs
 export DEBUG=*
+# turn off all logs
+export DEBUG=
 ```
 
 Turn on Cloudbrowser logs
@@ -30,11 +33,21 @@ export DEBUG=socket.io:*
 export DEBUG=express:*
 ```
 
-You can turn on debug logs for multiple namespaces by using a space or comma separated string
+You can turn on debug logs for multiple namespaces by using a space or comma separated string.
+You can also turn off a specific log off by '-'.
 
 ```sh
 ## turn on log for express js and cloudbrowser
-export DEBUG=express:*,cloudbrowser:*
+export DEBUG=express:*,cloud browser:*
+## all cloud browser log except virtual browser log
+export DEBUG=cloudbrowser:*,-cloudbrowser:worker:browser:*
+```
+
+Cloud browser scripts will use default debug environment setting in [bin/debug_env.sh](https://github.com/brianmcd/cloudbrowser/blob/deployment2/bin/debug_env.sh). 
+You can overwrite the default setting by setting your own DEBUG variable before invoke the scripts.
+```sh
+export DEBUG=cloudbrowser:*,-cloudbrowser:master:proxy,-cloudbrowser:master:app,\
+-cloudbrowser:worker:browser:*,-cloudbrowser:worker:init,-cloudbrowser:worker:dom:*
 ```
 
 #### debug log in browser
@@ -56,8 +69,8 @@ We use console to print important information
 
 ## file logging
 
-Write messages between client and server to logs/socketlog_[browser id].log.
-By default, file logging is turned off.
+Write web socket messages between client and server to logs/socketlog_[browser id].log.
+By default, file logging is turned on on server side.
 
 Enable file logging on server side, set disable logging flag to false in the script to start master node
 ```sh
@@ -65,7 +78,7 @@ Enable file logging on server side, set disable logging flag to false in the scr
 coffee src/master/single_machine_runner.coffee examples --disable-logging=false
 ```
 
-To log messages triggered in web browser.
+To turn on logging for web browser clients.
 In the browser console, set localStorage.cblogging variable and refresh.
 
 ```javascript
@@ -76,8 +89,8 @@ localStorage.cblogging='true';
 localStorage.cblogging='false';
 ```
 
-To log messages triggered by benchmark tool.
-Set server logging in benchmark scripts.
+To turn on logging for benchmark tool.
+Set  _--server-logging true_ in benchmark scripts.
 
 ```sh
 # --server-logging true
