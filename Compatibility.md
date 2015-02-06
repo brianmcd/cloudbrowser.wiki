@@ -36,6 +36,7 @@ element.on('keydown', function(event) {
 ### Template loading
 Angular has security checking for resource loading, typically anything that is not from the same domain are blocked by default.
 
+https://docs.angularjs.org/error/$sce/insecurl
 https://docs.angularjs.org/api/ng/provider/$sceDelegateProvider
 
 In CloudBrowser, we have to load templates from file system. To get away with this checking, we need to add 'file://' to the whitelist of $sceDelegateProvider when initialize our angular app.
@@ -44,7 +45,7 @@ Also, do not forget to add 'file://' prefix to the template path.
 ```javascript
 var app = angular.module("myApp", [])
 .config(function($sceDelegateProvider) {
-  return $sceDelegateProvider.resourceUrlWhitelist(['self', "file://"]);
+  return $sceDelegateProvider.resourceUrlWhitelist(['self', "file://**"]);
 });
 
 ```
