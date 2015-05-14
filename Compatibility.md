@@ -25,6 +25,8 @@ Error: Module did not self-register.
   at Module._compile (module.js:460:26)
 ```
 
+Other people also encountered problems about 0.12.* [http://stackoverflow.com/questions/28486891/uncaught-error-module-did-not-self-register](http://stackoverflow.com/questions/28486891/uncaught-error-module-did-not-self-register)
+
 ## Angular.js
 
 ### input event
