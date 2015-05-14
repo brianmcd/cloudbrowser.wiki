@@ -27,6 +27,10 @@ Error: Module did not self-register.
 
 Other people also encountered problems about 0.12.* [http://stackoverflow.com/questions/28486891/uncaught-error-module-did-not-self-register](http://stackoverflow.com/questions/28486891/uncaught-error-module-did-not-self-register)
 
+## io.js
+
+We only tested 2.0.1, it is not compatible with CloudBrowser. It has the same error as node.js 0.12.*
+
 ## Angular.js
 
 ### input event
