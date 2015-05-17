@@ -44,10 +44,11 @@ export DEBUG=cloudbrowser:*,-cloudbrowser:worker:browser:*
 ```
 
 Cloud browser scripts will use default debug environment setting in [bin/debug_env.sh](https://github.com/brianmcd/cloudbrowser/blob/deployment2/bin/debug_env.sh). 
-You can overwrite the default setting by setting your own DEBUG variable before invoke the scripts.
+You can overwrite the default setting by setting your own DEBUG variable before invoking the scripts.
+
+We usually use the command below to enable logs for debugging.
 ```sh
-export DEBUG=cloudbrowser:*,-cloudbrowser:master:proxy,-cloudbrowser:master:app,\
--cloudbrowser:worker:browser:*,-cloudbrowser:worker:init,-cloudbrowser:worker:dom:*
+export DEBUG=cloudbrowser:*,-cloudbrowser:master:proxy,-cloudbrowser:worker:socket,-cloudbrowser:sysmon,nodermi:error:*
 ```
 
 #### debug log in browser
